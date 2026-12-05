@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace        # espaces en fin de ligne
+      - id: end-of-file-fixer          # une ligne vide en fin de fichier
+      - id: check-yaml                 # YAML valide
+        args: [--allow-multiple-documents]
+      - id: check-added-large-files    # pas de fichier énorme par erreur
+      - id: check-merge-conflict       # pas de marqueurs <<<<<<< oubliés
+      - id: detect-private-key         # pas de clé privée
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks                   # détection de secrets
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1-1
+    hooks:
+      - id: shellcheck                 # analyse des scripts shell

@@ -38,7 +38,7 @@ Chaque composant s'authentifie avec un **certificat** signé par la **CA du clus
                        CA du cluster (/etc/kubernetes/pki/ca.crt)
           ┌────────────────┬──────────────┼──────────────┬─────────────────┐
      apiserver      apiserver→kubelet   controller-mgr   scheduler    admin (kubectl)
-                                                          
+
                        CA d'etcd (/etc/kubernetes/pki/etcd/ca.crt)
                   ┌────────────┴────────────┐
              serveur etcd             apiserver→etcd (client)
