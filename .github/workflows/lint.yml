@@ -1,0 +1,21 @@
+name: lint
+
+on:
+  pull_request:          # à chaque PR
+  push:
+    branches: [main]     # et à chaque push sur main
+
+permissions:
+  contents: read         # le workflow n'a besoin que de lire le code
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0             # tout l'historique (gitleaks en a besoin)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pre-commit/action@v3.0.1
