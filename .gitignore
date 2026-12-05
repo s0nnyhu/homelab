@@ -1,0 +1,17 @@
+# Secrets et environnements locaux
+.env
+.envrc
+*.pem
+*.key
+secrets/
+
+# Terraform / OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Divers
+.DS_Store
+*.swp
