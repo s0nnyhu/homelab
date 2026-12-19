@@ -8,3 +8,10 @@ lint: ## Lance toutes les vérifications pre-commit
 
 check-lab: ## Vérifie que le lab répond
 	./scripts/check-lab.sh
+
+kind-up: ## Crée le cluster kind et déploie les applis d'exemple
+	kind create cluster --config k8s/kind/kind-config.yaml
+	kubectl apply -f k8s/kind/apps/
+
+kind-down: ## Détruit le cluster kind
+	kind delete cluster --name lab
