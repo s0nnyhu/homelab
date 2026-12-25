@@ -19,3 +19,18 @@ jobs:
         with:
           python-version: "3.12"
       - uses: pre-commit/action@v3.0.1
+  packer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-packer@main
+      - name: packer fmt et validate
+        working-directory: packer/ubuntu-2404
+        env:
+          PROXMOX_URL: https://exemple.invalid/api2/json
+          PROXMOX_TOKEN_ID: ci@pve!ci
+          PROXMOX_TOKEN_SECRET: factice
+        run: |
+          packer init .
+          packer fmt -check .
+          packer validate .
