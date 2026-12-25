@@ -1,0 +1,23 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: fr
+  timezone: Europe/Paris
+  identity:
+    hostname: ubuntu-template
+    username: packer
+    password: "$6$2AHFngshyyT3GHso$jSZ1Z1.Sx6nfB99a54DHgAmoppt0XtZink3aw/SWwXhixqB4q063yP8bo1cOaghYqECrAGDSqP.a09tLJQzLe0"
+  ssh:
+    install-server: true
+    allow-pw: true
+  storage:
+    layout:
+      name: direct
+  packages:
+    - qemu-guest-agent
+    - cloud-init
+  late-commands:
+    - echo 'packer ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/packer
+    - chmod 440 /target/etc/sudoers.d/packer
