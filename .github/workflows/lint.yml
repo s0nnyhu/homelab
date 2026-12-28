@@ -22,7 +22,7 @@ jobs:
   packer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: hashicorp/setup-packer@main
       - name: packer fmt et validate
         working-directory: packer/ubuntu-2404
